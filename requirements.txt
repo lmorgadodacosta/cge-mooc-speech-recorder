@@ -1,0 +1,3 @@
+flask
+better-profanity==0.7.0
+

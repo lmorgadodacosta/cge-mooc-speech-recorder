@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Speech recorder</title>
+  <link rel="stylesheet" href="static/recorder.css">
+  <script defer src="static/pcm-recorder.js"></script>
+  <script defer src="static/recorder.js"></script>
+</head>
+<body>
+<header><a href="">CLTL's Speech Recorder</a></header>
+<main>
+  <h1>Centre for Global English: Pronunciation Exercise</h1>
+  <p>Use this application to record yourself reading the pronunciation exercises. Start with the words and then move on to the reading passage. You start the recording by pressing the button "Record" and stop the recording by clicking "Stop and Save". You will need to allow microphone access when you start recording. Do your best to have a quiet background before you start recording. You can listen back and re-record yourself as needed. You can use the buttons "Previous" and "Next" to navigate between exercises. You can also use the drop-down box to quickly move to a specific exercise. </p>
+  <p>Once you are done, click on the "Share saved recordings" button below to receive a link which will be used for peer review. You will need to copy and share this link within the MOOC to receive peer feedback. Once you share your recordings, you can no longer make changes to them. You can always start the exercise again by clicking on the button "Start new exercise" at the bottom of this page.</p>
+  <p id="status" role="status" aria-live="polite">Loading your exercise…</p>
+  <section id="exercise" hidden>
+    <div id="recordingControls">
+    <label for="wordSelect">Choose a word or the reading passage</label>
+    <select id="wordSelect"></select>
+    <p id="progress"></p>
+    <progress id="progressBar" max="1" value="0" aria-label="Words recorded"></progress>
+    <p id="passageProgress"></p>
+    <progress id="passageProgressBar" max="1" value="0" aria-label="Passage recorded"></progress>
+    <h2 id="word"></h2>
+    <div id="passage" hidden>
+A foreign accent undermines a person's credibility in ways that the speaker and the listener don't
+consciously realize, new research at the University of Chicago shows. Because an accent makes
+a person harder to understand, listeners are less likely to find what the person says truthful,
+researchers found. The problem of credibility increases with the severity of the accent.
+"The results have important implications for how people perceive non-native speakers of a
+language, particularly as mobility increases in the modern world, leading millions of people to be
+non-native speakers of the language they use daily," said Boaz Keysar, a Professor of
+Psychology at the University of Chicago and an expert on communication.<br><br>
+"Accent might reduce the credibility of non-native job seekers, eyewitnesses, reporters or people
+taking calls in foreign call centers," said Shiri Levi, lead author of “Why Don’t We Believe Non-
+native Speakers? The Influence of Accent on Credibility,” written with Keysar and published in
+the current issue of the Journal of Experimental Social Psychology. Levi is a post-doctoral
+researcher at the University whose work focuses on the interactions between native and non-
+native speakers. To test the impact of accent on credibility, American participants were asked to
+judge the truthfulness of trivia statements by native or non-native speakers of English, such as,
+"A giraffe can go without water longer than a camel can.” Simple prejudice could affect ratings
+of truthfulness, so the researchers tried to minimize that effect by telling participants the
+information in the statements was prepared for the speakers, and was not based on the speakers'
+own knowledge.<br><br>
+<small><b>Source:</b> <a href="http://news.uchicago.edu/article/2010/07/19/foreign-accents-make-speakers-seem-less-
+truthful-listeners-research-shows" target="_blank">http://news.uchicago.edu/article/2010/07/19/foreign-accents-make-speakers-seem-less-
+truthful-listeners-research-shows</a></small>
+</div>
+    <p id="saved"></p>
+    <p id="recordingIndicator" role="status" hidden><span class="recording-dot" aria-hidden="true"></span> Recording in progress — microphone is on</p>
+    <audio id="playback" controls hidden></audio>
+    <div class="actions">
+      <button id="previous" class="secondary" type="button">Previous</button>
+      <button id="startRecording" type="button">Record</button>
+      <button id="stopRecording" class="danger" type="button" disabled>Stop and save</button>
+      <button id="retryUpload" type="button" hidden>Retry upload</button>
+      <button id="next" class="secondary" type="button">Next</button>
+    </div>
+    <hr>
+      <p><b>Share your saved recordings whenever you are done. Sharing locks the whole exercise, including any unrecorded items. Copy the link and share it within the MOOC to receive your peer reviews. You also need this link to come back to your recordings and see what feedback was left for you.</b></p>
+    <button id="publish" type="button" disabled>Share saved recordings</button>
+    </div>
+    <div id="share" hidden>
+        <br>
+      <label for="reviewLink">Save and share this peer-review link:</label>
+      <input id="reviewLink" type="url" readonly>
+      <button id="copyLink" type="button">Copy link</button>
+      <a id="openReview" target="_blank">Open recordings and feedback</a>
+    </div>
+    <hr>
+    <button id="newExercise" class="secondary" type="button">Start a new exercise</button>
+  </section>
+</main>
+<footer>By using this tool you agree to release your recordings under <a href="https://creativecommons.org/public-domain/cc0/">CC0</a> for research and education. Avoid putting personal information in recordings or comments. Recordings and feedback are accessible to anyone with the review link.</footer>
+</body>
+</html>
+
+
+
+
+
+
+
